@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Candidatura J.A</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+        }
+        header h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        fieldset {
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+        label {
+            display: block;
+            margin: 8px 0;
+        }
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+        }
+        button {
+            background-color: #25D366;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background-color: #1ebe57;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Candidatura para Bolsa Parcial da Comissão J.A</h1> 
+    </header>
+
+    <main>
+        <p>Formulário da candidatura</p>
+        <form id="formInscricao">
+            <fieldset>
+                <legend>Ficha de Inscrição</legend>
+                
+                <label>Nome:
+                    <input type="text" id="nome" placeholder="Nome completo" required>
+                </label>
+
+                <label>Contacto:
+                    <input type="number" id="cont" placeholder="Telemóvel" required>
+                </label>
+
+                <p>Cursos de Licenciatura:</p>
+                <label><input type="radio" name="curso" value="Educação de Infância"> Educação de Infância</label>
+                <label><input type="radio" name="curso" value="Ciência da Educação"> Ciência da Educação</label>
+                <label><input type="radio" name="curso" value="Administração e Gestão de RH e Empresarial"> Administração e Gestão de RH e Empresarial</label>
+
+                <button type="button" onclick="enviarWhatsApp()">Enviar</button>
+            </fieldset>
+        </form>
+    </main>
+
+    <script>
+        function enviarWhatsApp() {
+            const nome = document.getElementById('nome').value;
+            const cont = document.getElementById('cont').value;
+            const curso = document.querySelector('input[name="curso"]:checked')?.value;
+
+            if (!nome || !cont || !curso) {
+                alert("Por favor, preencha todos os campos antes de enviar.");
+                return;
+            }
+
+            const mensagem = `*Candidatura Bolsa Parcial J.A*%0A%0A` +
+                `👤 *Nome:* ${nome}%0A` +
+                `📞 *Contacto:* ${cont}%0A` +
+                `🎓 *Curso:* ${curso}`;
+
+            const numero = "245955492391"; // número de WhatsApp (com código do país)
+            const url = `https://wa.me/${numero}?text=${mensagem}`;
+
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>
